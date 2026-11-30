@@ -44,7 +44,8 @@ a:focus-visible {
   gap: 30px;
 }
 
-.header__links {
+.header__links,
+.header__links-list {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -52,7 +53,8 @@ a:focus-visible {
   list-style: none;
 }
 
-.header__links li + li::before {
+.header__links li + li::before,
+.header__links-list-item:not(.header__links-list-item_no-bullit)::before {
   content: "";
   display: inline-block;
   width: 6px;
@@ -63,7 +65,8 @@ a:focus-visible {
 }
 
 .header__link,
-.footer__menu a {
+.footer__menu a,
+.footer__menu-link {
   font-size: 14px;
   line-height: 1.2;
   text-decoration: none;
@@ -78,7 +81,8 @@ a:focus-visible {
   width: 148px;
 }
 
-.header__logo img {
+.header__logo img,
+.header__logo-image {
   width: 100%;
 }
 
@@ -99,12 +103,22 @@ a:focus-visible {
 .cover {
   min-height: 757px;
   color: #fff;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("../images/cover.jpg");
+  background-image: url("../images/cover.jpg");
+  position: relative;
   background-position: center;
   background-size: cover;
 }
 
+.overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
 .cover__content {
+  position: relative;
+  z-index: 2;
   min-height: 757px;
   padding: 165px 50px 50px;
   display: flex;
@@ -123,21 +137,36 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
-.cover__title-word {
+.aligned-text {
   display: block;
 }
 
-.cover__title-word_start {
+.aligned-text_left {
   align-self: flex-start;
 }
 
-.cover__title-word_center {
+.aligned-text_center {
   align-self: center;
   margin-right: -30px;
 }
 
-.cover__title-word_end {
+.aligned-text_right {
   align-self: flex-end;
+}
+
+.letter-spacing-extended {
+  letter-spacing: inherit;
+}
+
+.no-letter-spacing {
+  letter-spacing: 0;
+}
+
+.card-link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
 }
 
 .cover__description {
@@ -148,14 +177,16 @@ a:focus-visible {
   padding-left: 28px;
 }
 
-.cover__description p {
+.cover__description p,
+.cover__description-text {
   max-width: 650px;
   font-size: 22px;
   line-height: 1.25;
   word-spacing: 18px;
 }
 
-.cover__button {
+.cover__button,
+.bet-button {
   flex: 0 0 auto;
   padding: 12px 32px;
   border: 1px solid currentColor;
@@ -167,7 +198,8 @@ a:focus-visible {
   transition: color 160ms ease, background-color 160ms ease;
 }
 
-.cover__button:hover {
+.cover__button:hover,
+.bet-button:hover {
   color: #000;
   background: #fff;
 }
@@ -188,18 +220,21 @@ a:focus-visible {
   margin: 0 0 27px 40px;
 }
 
-.lots__list {
+.lots__list,
+.lots__card-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
   list-style: none;
 }
 
-.lots__item {
+.lots__item,
+.lots__card-list-item {
   min-height: 596px;
 }
 
-.lot {
+.lot,
+.card {
   position: relative;
   min-height: 596px;
   height: 100%;
@@ -213,25 +248,32 @@ a:focus-visible {
   text-decoration: none;
 }
 
-.lot::after {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  content: "";
-  background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.75));
+.lot > .overlay {
+  background: rgba(0, 0, 0, 0.55);
   transition: background-color 180ms ease;
 }
 
-.lot:hover::after {
+.card-link:hover .lot > .overlay {
   background: rgba(0, 0, 0, 0.42);
 }
 
-.lot__image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.card_type_film {
+  background-image: url("../images/card-lot-01.jpg");
+}
+
+.card_type_book {
+  background-image: url("../images/card-lot-02.jpg");
+}
+
+.card_type_picture {
+  background-image: url("../images/card-lot-03.jpg");
+}
+
+.card_type_film,
+.card_type_book,
+.card_type_picture {
+  background-position: center;
+  background-size: cover;
 }
 
 .lot__content {
@@ -239,7 +281,8 @@ a:focus-visible {
   z-index: 2;
 }
 
-.lot__title {
+.lot__title,
+.card__title {
   margin: 0 0 30px;
   font-size: 22px;
   font-weight: 700;
@@ -249,14 +292,16 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
-.lot__text {
+.lot__text,
+.card__text {
   position: relative;
   z-index: 2;
   font-size: 20px;
   line-height: 1.2;
 }
 
-.lots__more {
+.lots__more,
+.lots__look-more-link {
   display: inline-block;
   margin: 30px 0 0 40px;
   font-size: 20px;
@@ -319,14 +364,29 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
 }
 
-.footer__menu a {
+.footer__menu-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__menu-list-item {
+  list-style: none;
+}
+
+.footer__menu a,
+.footer__menu-link {
   text-align: center;
 }
 
-.socials {
+.socials,
+.footer__social-list {
   display: flex;
   justify-content: flex-end;
   gap: 48px;
@@ -334,7 +394,9 @@ a:focus-visible {
 }
 
 .socials a,
-.socials img {
+.socials img,
+.footer__social-link,
+.footer__social-icon {
   display: block;
   width: 48px;
   height: 48px;
@@ -358,15 +420,18 @@ a:focus-visible {
     grid-row: 1;
   }
 
-  .header__links {
+  .header__links,
+  .header__links-list {
     gap: 10px 16px;
   }
 
-  .header__links li + li::before {
+  .header__links li + li::before,
+  .header__links-list-item:not(.header__links-list-item_no-bullit)::before {
     margin-right: 8px;
   }
 
-  .header__contacts {
+  .header__contacts,
+.header__address {
     grid-column: 1 / -1;
     justify-self: start;
   }
@@ -404,7 +469,9 @@ a:focus-visible {
   }
 
   .lots__item,
-  .lot {
+  .lots__card-list-item,
+  .lot,
+  .card {
     min-height: 520px;
   }
 
@@ -453,7 +520,8 @@ a:focus-visible {
     grid-template-columns: 1fr 1fr;
   }
 
-  .socials {
+  .socials,
+  .footer__social-list {
     grid-column: 1 / -1;
     justify-content: center;
   }
@@ -476,11 +544,13 @@ a:focus-visible {
     grid-row: 1;
   }
 
-  .header__links {
+  .header__links,
+  .header__links-list {
     gap: 8px 12px;
   }
 
-  .header__links li + li::before {
+  .header__links li + li::before,
+  .header__links-list-item:not(.header__links-list-item_no-bullit)::before {
     width: 5px;
     height: 5px;
     margin: 0 6px 2px 0;
@@ -490,7 +560,8 @@ a:focus-visible {
     font-size: 12px;
   }
 
-  .header__contacts {
+  .header__contacts,
+  .header__address {
     font-size: 13px;
   }
 
@@ -509,7 +580,7 @@ a:focus-visible {
     letter-spacing: 11px;
   }
 
-  .cover__title-word_center {
+  .aligned-text_center {
     margin-right: -11px;
   }
 
@@ -541,7 +612,8 @@ a:focus-visible {
     margin-left: 0;
   }
 
-  .lots__list {
+  .lots__list,
+  .lots__card-list {
     grid-template-columns: 1fr;
     gap: 16px;
   }
@@ -563,7 +635,8 @@ a:focus-visible {
     font-size: 16px;
   }
 
-  .lots__more {
+  .lots__more,
+  .lots__look-more-link {
     margin-left: 0;
     font-size: 18px;
   }
@@ -603,11 +676,17 @@ a:focus-visible {
     align-items: flex-start;
   }
 
-  .footer__menu a {
+  .footer__menu-list {
+    align-items: flex-start;
+  }
+
+  .footer__menu a,
+  .footer__menu-link {
     text-align: left;
   }
 
-  .socials {
+  .socials,
+  .footer__social-list {
     grid-column: auto;
     justify-content: flex-start;
     gap: 24px;
